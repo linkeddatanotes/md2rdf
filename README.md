@@ -130,7 +130,8 @@ git status
 npm pack --dry-run
 
 # builds, tests, bumps, tags, pushes
-npm version patch
+# pick one of (patch|minor|major) depending on how the changes fit https://semver.org/
+npm version (patch|minor|major)
 
 # publish
 npm login
