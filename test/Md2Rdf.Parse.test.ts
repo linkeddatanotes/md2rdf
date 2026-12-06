@@ -1,7 +1,12 @@
 /**
  * Tests for Md2Rdf parsing specific test files.
  */
-import {Md2Rdf, ParseError, commonNamespaces} from '../src/Md2Rdf';
+import {
+  Md2Rdf,
+  Md2RdfParserOptions,
+  ParseError,
+  commonNamespaces,
+} from '../src/Md2Rdf';
 import {readFileSync} from 'fs';
 import {join} from 'path';
 import {describe} from 'mocha';
@@ -33,7 +38,7 @@ const defaultOptions = {
  */
 function assertTurtleEqual(
   testname: string,
-  optionsOverride?: Partial<typeof defaultOptions>,
+  optionsOverride?: Partial<Md2RdfParserOptions>,
 ) {
   const mdString = readFileSync(
     join(__dirname, '..', '..', 'test', 'files', testname + '.md'),
@@ -189,6 +194,16 @@ describe('Md2Rdf.Parse.test.js', () => {
 
   it('2020-01-24diary', () => {
     assertTurtleEqual('2020-01-24diary');
+  });
+
+  it('2020-01-24diary filename', () => {
+    /**
+     * In this test, the filename is overridden and the baseIRI uses '=' as separator to the filename.
+     */
+    assertTurtleEqual('2020-01-24diary filename', {
+      baseIRI: 'test://different-path/filename=2020-01-24diary%20filename',
+      filename: '2020-01-24diary filename.md',
+    });
   });
 
   it('codefences', () => {

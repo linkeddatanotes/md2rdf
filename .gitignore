@@ -120,3 +120,6 @@ dist
 
 # gts google typescript
 build
+
+# vscode launch configs, may be different on every dev machine
+.vscode/launch.json

@@ -21,6 +21,13 @@ export interface Md2RdfParserOptions extends ParserOptions {
   baseIRI: string;
 
   /**
+   * The filename of the currently parsed markdown file.
+   * If not set, the part after the last '/' or ':' of the baseIRI will be used instead.
+   * Md2Rdf interprets the filename as part of the DateTimeHierarchy.
+   */
+  filename?: string | undefined;
+
+  /**
    * RDF DataFactory to create nodes.
    */
   factory: DataFactory;
@@ -812,9 +819,12 @@ class Headings2This {
    * @param options
    */
   constructor(protected options: Md2RdfParserOptions) {
-    // the slash / in the group [] doesnt need to be escaped
-    let filename = options.baseIRI.replace(/^.*[/:]/, '');
-    filename = decodeURI(filename); // %20 -> ' ', etc.
+    let filename = options.filename;
+    if (!filename) {
+      // the slash / in the group [] doesnt need to be escaped
+      filename = options.baseIRI.replace(/^.*[/:]/, '');
+      filename = decodeURI(filename); // %20 -> ' ', etc.
+    }
     this.dateTimeHierarchy = DateTimeHierarchy.update(0, filename);
   }
 
